@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أحمد شوال - الفخامة بمرسى مطروح</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #050505;
+        }
+        .gold-text { color: #C5A059; }
+        .gold-bg { background-color: #C5A059; }
+        .gold-border { border-color: #C5A059; }
+        
+        @keyframes panorama {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+        .animate-panorama {
+            animation: panorama 40s linear infinite;
+            background-size: 200% auto;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slideUp { animation: slideUp 0.6s ease-out; }
+        
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .animate-zoomIn { animation: zoomIn 0.3s ease-out; }
+        
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(0%); }
+            100% { transform: translateX(100%); }
+        }
+        .animate-loading { animation: loading 2.5s ease-in-out infinite; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .hidden { display: none; }
+        .block { display: block; }
+        
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: black;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <!-- Splash Screen -->
+    <div id="splash" class="splash-screen">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-yellow-600/5 blur-[120px] rounded-full animate-pulse"></div>
+        
+        <div class="relative flex flex-col items-center">
+            <div class="animate-zoomIn duration-1000">
+                <div class="flex flex-col items-center leading-none scale-150">
+                    <div class="relative">
+                        <span class="text-3xl font-black tracking-tighter gold-text">AŠ</span>
+                        <div class="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col items-center -mt-1">
+                        <span class="text-[10px] font-bold text-white tracking-[0.3em] uppercase">Ahmed Shawwal</span>
+                        <div class="w-full h-[1px] gold-bg mt-0.5 opacity-50"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 overflow-hidden h-1 w-48 bg-gray-900 rounded-full relative">
+                <div class="absolute inset-0 bg-yellow-600 w-full -translate-x-full animate-loading"></div>
+            </div>
+            
+            <p class="mt-6 text-gray-500 text-[10px] tracking-[0.5em] uppercase animate-pulse">
+                Crafting Luxury • Since 1998
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="min-h-screen flex flex-col bg-[#050505] text-white animate-fadeIn hidden">
+        <!-- Navigation -->
+        <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-transparent py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center gap-2">
+                        <div class="flex flex-col items-center leading-none">
+                            <div class="relative">
+                                <span class="text-3xl font-black tracking-tighter gold-text">AŠ</span>
+                                <div class="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-full"></div>
+                            </div>
+                            <div class="flex flex-col items-center -mt-1">
+                                <span class="text-[10px] font-bold text-white tracking-[0.3em] uppercase">Ahmed Shawwal</span>
+                                <div class="w-full h-[1px] gold-bg mt-0.5 opacity-50"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hidden md:flex items-center space-x-reverse space-x-8">
+                        <a href="#hero" class="font-medium text-sm tracking-wide transition-all hover:text-yellow-500 text-gray-300">الرئيسية</a>
+                        <a href="#tour" class="font-medium text-sm tracking-wide transition-all hover:text-yellow-500 text-gray-300">جولة 360</a>
+                        <a href="#store" class="font-medium text-sm tracking-wide transition-all hover:text-yellow-500 text-gray-300">المتجر</a>
+                        <a href="#services" class="font-medium text-sm tracking-wide transition-all hover:text-yellow-500 text-gray-300">خدماتنا</a>
+                        <a href="#projects" class="font-medium text-sm tracking-wide transition-all hover:text-yellow-500 text-gray-300">مشاريعنا</a>
+                        <a href="#contact" class="font-medium text-sm tracking-wide transition-all hover:text-yellow-500 text-gray-300">اتصل بنا</a>
+                        
+                        <div class="flex items-center gap-4">
+                            <button class="text-white hover:text-yellow-500 relative">
+                                <i class="fas fa-shopping-bag text-xl"></i>
+                                <span class="absolute -top-2 -right-2 bg-yellow-600 text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">2</span>
+                            </button>
+                            <a href="tel:0000000000" class="gold-bg text-black px-6 py-2 rounded-full font-bold text-sm flex items-center gap-2 hover:scale-105 transition-all">
+                                <i class="fas fa-phone"></i>
+                                تواصل فوراً
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="md:hidden flex items-center gap-4">
+                        <button class="text-white"><i class="fas fa-shopping-bag text-xl"></i></button>
+                        <button id="mobileMenuToggle" class="text-white">
+                            <i class="fas fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden bg-black fixed inset-0 z-40 flex flex-col items-center justify-center space-y-8 animate-fadeIn">
+                <button id="closeMobileMenu" class="absolute top-8 right-8 text-white"><i class="fas fa-times text-3xl"></i></button>
+                <a href="#hero" class="text-2xl font-bold text-white hover:text-yellow-500 mobile-link">الرئيسية</a>
+                <a href="#tour" class="text-2xl font-bold text-white hover:text-yellow-500 mobile-link">جولة 360</a>
+                <a href="#store" class="text-2xl font-bold text-white hover:text-yellow-500 mobile-link">المتجر</a>
+                <a href="#services" class="text-2xl font-bold text-white hover:text-yellow-500 mobile-link">خدماتنا</a>
+                <a href="#projects" class="text-2xl font-bold text-white hover:text-yellow-500 mobile-link">مشاريعنا</a>
+                <a href="#contact" class="text-2xl font-bold text-white hover:text-yellow-500 mobile-link">اتصل بنا</a>
+            </div>
+        </nav>
+
+        <main class="flex-grow">
+            <!-- Hero Section -->
+            <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+                <div 
+                    class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                    style="background-image: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')"
+                >
+                    <div class="absolute inset-0 bg-black opacity-60"></div>
+                </div>
+
+                <div class="relative z-10 text-center px-4 max-w-4xl">
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-tight drop-shadow-lg">
+                        فن <span class="gold-text">الديكور</span> بلمسات عالمية
+                    </h1>
+                    <p class="text-lg md:text-2xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed">
+                        نحول أحلامك إلى حقيقة في عالم الأناقة والفخامة. ستائر، سجاد، ومرابيع عربية أصيلة مع أحمد شوال.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#projects" class="w-full sm:w-auto px-8 py-4 gold-bg text-white rounded-lg text-lg font-bold hover:bg-yellow-700 transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                            شاهد أعمالنا
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto px-8 py-4 bg-white text-gray-900 rounded-lg text-lg font-bold hover:bg-gray-100 transition-all border border-white">
+                            اكتشف خدماتنا
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                    <div class="w-6 h-10 border-2 border-white rounded-full flex justify-center pt-2">
+                        <div class="w-1 h-2 bg-white rounded-full"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section id="stats" class="relative z-10 -mt-16 mb-20 px-4">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 bg-white p-8 md:p-12 rounded-3xl shadow-2xl border border-gray-100">
+                        <div class="text-center group">
+                            <div class="flex justify-center mb-4 text-yellow-600 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-briefcase text-3xl"></i>
+                            </div>
+                            <div class="text-3xl md:text-4xl font-black text-gray-900 mb-1">25+</div>
+                            <div class="text-gray-500 text-sm font-bold">سنة خبرة</div>
+                        </div>
+                        <div class="text-center group">
+                            <div class="flex justify-center mb-4 text-yellow-600 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-home text-3xl"></i>
+                            </div>
+                            <div class="text-3xl md:text-4xl font-black text-gray-900 mb-1">1200+</div>
+                            <div class="text-gray-500 text-sm font-bold">مشروع منجز</div>
+                        </div>
+                        <div class="text-center group">
+                            <div class="flex justify-center mb-4 text-yellow-600 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-users text-3xl"></i>
+                            </div>
+                            <div class="text-3xl md:text-4xl font-black text-gray-900 mb-1">950+</div>
+                            <div class="text-gray-500 text-sm font-bold">عميل سعيد</div>
+                        </div>
+                        <div class="text-center group">
+                            <div class="flex justify-center mb-4 text-yellow-600 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-check-circle text-3xl"></i>
+                            </div>
+                            <div class="text-3xl md:text-4xl font-black text-gray-900 mb-1">3</div>
+                            <div class="text-gray-500 text-sm font-bold">فرع ووكيل</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Virtual Tour 360 Section -->
+            <section id="tour" class="py-24 bg-[#0a0a0a]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <span class="gold-text font-bold text-sm tracking-[0.3em] uppercase">Multi-Project Virtual Tour</span>
+                        <h2 class="text-4xl md:text-6xl font-black mt-4 mb-6">استكشف مشاريعنا 360°</h2>
+                        <p class="text-gray-400 max-w-2xl mx-auto italic">تجربة بصرية تفاعلية لأرقى أعمالنا في مرسى مطروح. تنقل بين المشاريع واكتشف التفاصيل.</p>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4 mb-10">
+                        <button onclick="setActiveProject(0)" class="project-btn px-6 py-3 rounded-2xl font-bold transition-all border gold-bg border-transparent text-black scale-105 shadow-lg">
+                            مجلس مطروح الملكي
+                        </button>
+                        <button onclick="setActiveProject(1)" class="project-btn px-6 py-3 rounded-2xl font-bold transition-all border bg-transparent border-white/10 text-gray-400 hover:border-yellow-600">
+                            صالون مودرن الساحل
+                        </button>
+                        <button onclick="setActiveProject(2)" class="project-btn px-6 py-3 rounded-2xl font-bold transition-all border bg-transparent border-white/10 text-gray-400 hover:border-yellow-600">
+                            جناح نوم فيلا خاصة
+                        </button>
+                    </div>
+
+                    <div id="tourContainer" class="relative h-[650px] rounded-[3rem] overflow-hidden group shadow-[0_0_50px_rgba(197,160,89,0.15)] border border-white/5">
+                        <!-- The 360 Simulation Background -->
+                        <div 
+                            id="panoramaImage"
+                            class="absolute inset-0 bg-cover bg-center animate-panorama transition-opacity duration-1000 ease-in-out"
+                            style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')"
+                        ></div>
+                        
+                        <!-- Overlay for depth -->
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-all duration-700"></div>
+                        
+                        <!-- Navigation Arrows -->
+                        <button onclick="prevProject()" class="absolute left-6 top-1/2 -translate-y-1/2 z-20 bg-black/40 backdrop-blur-md p-4 rounded-full text-white hover:bg-yellow-600 hover:text-black transition-all">
+                            <i class="fas fa-chevron-left text-xl"></i>
+                        </button>
+                        <button onclick="nextProject()" class="absolute right-6 top-1/2 -translate-y-1/2 z-20 bg-black/40 backdrop-blur-md p-4 rounded-full text-white hover:bg-yellow-600 hover:text-black transition-all">
+                            <i class="fas fa-chevron-right text-xl"></i>
+                        </button>
+
+                        <!-- Project Info Overlay -->
+                        <div id="projectInfo" class="absolute top-10 left-10 z-20 bg-black/60 backdrop-blur-xl p-8 rounded-[2rem] border border-white/10 max-w-xs animate-slideUp">
+                            <h3 class="text-2xl font-black mb-2 gold-text">مجلس مطروح الملكي</h3>
+                            <p class="text-gray-300 text-sm leading-loose">تصميم كلاسيكي يجمع بين الفخامة والراحة القصوى.</p>
+                        </div>
+
+                        <!-- Center UI Help -->
+                        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-black/70 backdrop-blur-md px-10 py-5 rounded-full border border-white/20 z-20">
+                            <i class="fas fa-arrows-alt text-yellow-500 animate-pulse text-xl"></i>
+                            <span class="text-white font-bold text-sm tracking-widest uppercase">اسحب للاستكشاف البانورامي</span>
+                        </div>
+
+                        <button class="absolute top-10 right-10 p-4 bg-white/10 backdrop-blur-md rounded-2xl hover:bg-white/20 transition-all z-20 text-white">
+                            <i class="fas fa-expand text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Editorial Collection Section -->
+            <section id="editorial" class="py-24 bg-[#050505]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row justify-between items-baseline mb-20">
+                        <div class="max-w-xl">
+                            <span class="gold-text font-black text-xs tracking-[0.5em] uppercase mb-4 block">Editorial Edition</span>
+                            <h2 class="text-5xl md:text-7xl font-black mb-8 leading-tight tracking-tighter">مجموعة الموسم <br/> <span class="opacity-30">شتاء 2025</span></h2>
+                        </div>
+                        <p class="text-gray-400 text-lg max-w-xs leading-loose italic">
+                            "الديكور ليس مجرد أثاث، بل هو لغة صامتة تعبر عن ذوقك الرفيع وتاريخك الشخصي."
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                        <!-- Large Feature Item -->
+                        <div class="lg:col-span-8 group">
+                            <div class="relative h-[600px] md:h-[800px] overflow-hidden rounded-[3rem]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1513519245088-0e12902e35a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                                    class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
+                                    alt="مخمل الصحراء الذهبي"
+                                />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                                <div class="absolute bottom-12 right-12 text-right max-w-lg">
+                                    <span class="gold-text font-bold text-sm uppercase tracking-widest mb-2 block">مجموعة الستائر</span>
+                                    <h3 class="text-4xl md:text-6xl font-black text-white mb-6 tracking-tighter">مخمل الصحراء الذهبي</h3>
+                                    <p class="text-gray-300 text-lg leading-relaxed mb-8">تجسد هذه المجموعة دفء رمال مطروح في نسيج مخملي فاخر يحول الضوء إلى لوحة فنية.</p>
+                                    <button class="flex items-center gap-3 gold-text font-black group/btn">
+                                        <span>اكتشف المجموعة بالكامل</span>
+                                        <i class="fas fa-arrow-left group-hover/btn:-translate-x-2 transition-transform"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Smaller Sidebar Item -->
+                        <div class="lg:col-span-4 lg:mt-32">
+                            <div class="group">
+                                <div class="relative h-[500px] overflow-hidden rounded-[3rem] mb-10 shadow-2xl">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1534889156217-d3c8ed48ca44?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                        class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
+                                        alt="أصالة المرجان"
+                                    />
+                                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all"></div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="gold-text font-bold text-xs uppercase tracking-widest mb-2 block">سجاد يدوي</span>
+                                    <h3 class="text-3xl font-black text-white mb-4">أصالة المرجان</h3>
+                                    <p class="text-gray-500 leading-relaxed mb-6">نقوش مستوحاة من أعماق البحر المتوسط، محاكة يدوياً بأجود أنواع الصوف.</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-20 p-12 bg-white/5 backdrop-blur-md rounded-[3rem] border border-white/5">
+                                <h4 class="text-white font-black text-xl mb-4">احجز استشارتك الفنية</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-8">دع خبراءنا يساعدونك في اختيار القطع التي تتناغم مع روح منزلك.</p>
+                                <a href="#contact" class="gold-bg text-black px-8 py-4 rounded-2xl font-black text-sm block text-center hover:scale-105 transition-all">تواصل مع مصممينا</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Store Section -->
+            <section id="store" class="py-24 bg-white text-gray-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-16">
+                        <div>
+                            <span class="gold-text font-bold text-sm tracking-widest uppercase">Accessories Store</span>
+                            <h2 class="text-4xl md:text-5xl font-black mt-2">متجر الإكسسوارات</h2>
+                        </div>
+                        
+                        <div class="flex gap-2 overflow-x-auto pb-2 w-full md:w-auto no-scrollbar">
+                            <button onclick="filterProducts('الكل')" class="category-btn px-6 py-2 rounded-full font-bold text-sm transition-all whitespace-nowrap gold-bg text-black">الكل</button>
+                            <button onclick="filterProducts('إضاءة')" class="category-btn px-6 py-2 rounded-full font-bold text-sm transition-all whitespace-nowrap bg-gray-100 text-gray-500 hover:bg-gray-200">إضاءة</button>
+                            <button onclick="filterProducts('وسائد')" class="category-btn px-6 py-2 rounded-full font-bold text-sm transition-all whitespace-nowrap bg-gray-100 text-gray-500 hover:bg-gray-200">وسائد</button>
+                            <button onclick="filterProducts('مرايا')" class="category-btn px-6 py-2 rounded-full font-bold text-sm transition-all whitespace-nowrap bg-gray-100 text-gray-500 hover:bg-gray-200">مرايا</button>
+                            <button onclick="filterProducts('تحف')" class="category-btn px-6 py-2 rounded-full font-bold text-sm transition-all whitespace-nowrap bg-gray-100 text-gray-500 hover:bg-gray-200">تحف</button>
+                        </div>
+                    </div>
+
+                    <div id="productsGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-10">
+                        <!-- Products will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="mt-20 text-center">
+                        <button class="px-12 py-5 bg-black text-white rounded-2xl font-bold hover:scale-105 transition-all shadow-2xl">
+                            عرض المتجر الكامل
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="py-24 bg-gray-50 text-gray-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                        <div class="relative group">
+                            <div class="absolute -inset-4 bg-yellow-100 rounded-3xl transform -rotate-3 group-hover:rotate-0 transition-transform duration-500"></div>
+                            <img 
+                                src="https://images.unsplash.com/photo-1513161455079-7dc1de15ef3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                alt="Showroom in Matrouh" 
+                                class="rounded-2xl shadow-2xl relative z-10 w-full object-cover h-[500px]"
+                            />
+                            <div class="absolute -bottom-8 -left-8 bg-white p-6 rounded-2xl shadow-xl z-20 hidden lg:block">
+                                <p class="gold-text font-black text-4xl mb-1">100%</p>
+                                <p class="text-gray-600 font-bold text-sm">جودة مضمونة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-8">
+                            <div>
+                                <h2 class="text-4xl md:text-5xl font-black mb-6 text-gray-900 leading-tight">الاسم الأول في عالم الديكور <br/><span class="gold-text">بمرسى مطروح</span></h2>
+                                <div class="w-20 h-2 gold-bg rounded-full"></div>
+                            </div>
+                            
+                            <p class="text-xl text-gray-600 leading-loose">
+                                تفتخر مؤسسة <span class="font-bold text-gray-900 underline decoration-yellow-500 underline-offset-8">أحمد شوال</span> بكونها الرائدة في تقديم أرقى حلول التصميم الداخلي لسكان وزوار مدينة مرسى مطروح. نحن لا نبيع مجرد أثاث، بل نصمم تجارب سكنية فريدة.
+                            </p>
+                            
+                            <p class="text-lg text-gray-500 leading-relaxed">
+                                من الستائر الفاخرة التي تحجب أشعة الشمس الساحلية، إلى السجاد التركي الأصيل، وصولاً إلى المرابيع العربية التي تحتضن ضيوفك بكرم وأصالة؛ نحن نجمع لك كل ما تحتاجه تحت سقف واحد.
+                            </p>
+                            
+                            <div class="grid grid-cols-2 gap-8 pt-4">
+                                <div class="p-6 bg-gray-50 rounded-2xl border-r-8 border-yellow-600 shadow-sm">
+                                    <h3 class="text-4xl font-black text-gray-900 mb-1">20+</h3>
+                                    <p class="text-gray-500 font-bold">عام من الخبرة</p>
+                                </div>
+                                <div class="p-6 bg-gray-50 rounded-2xl border-r-8 border-yellow-600 shadow-sm">
+                                    <h3 class="text-4xl font-black text-gray-900 mb-1">1000+</h3>
+                                    <p class="text-gray-500 font-bold">عميل سعيد بمطروح</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services" class="py-24 bg-white text-gray-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-4">ماذا نقدم؟</h2>
+                        <div class="w-24 h-1 gold-bg mx-auto"></div>
+                        <p class="mt-4 text-gray-600 max-w-2xl mx-auto">نحن في أحمد شوال نهتم بأدق التفاصيل لنضمن لك منزلاً يعبر عن شخصيتك</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                            <div class="mb-6 bg-yellow-50 w-16 h-16 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-layer-group text-yellow-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-gray-900">ستائر مودرن وكلاسيك</h3>
+                            <p class="text-gray-600">تشكيلة واسعة من الأقمشة الفاخرة والتصاميم العصرية التي تناسب كافة الأذواق.</p>
+                        </div>
+
+                        <div class="p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                            <div class="mb-6 bg-yellow-50 w-16 h-16 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-th text-yellow-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-gray-900">سجاد يدوي وميكانيكي</h3>
+                            <p class="text-gray-600">نخبة من السجاد الفاخر بمختلف المقاسات والنقوش لتزيين منزلك.</p>
+                        </div>
+
+                        <div class="p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                            <div class="mb-6 bg-yellow-50 w-16 h-16 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-home text-yellow-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-gray-900">تصميم مرابيع عربية</h3>
+                            <p class="text-gray-600">جلسات عربية أصيلة بتصاميم تجمع بين الفخامة والراحة وتناسب المجالس.</p>
+                        </div>
+
+                        <div class="p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                            <div class="mb-6 bg-yellow-50 w-16 h-16 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-cube text-yellow-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-gray-900">ديكورات جبسية</h3>
+                            <p class="text-gray-600">أحدث تصاميم الجبسوم بورد والأسقف المعلقة بلمسات فنية دقيقة.</p>
+                        </div>
+
+                        <div class="p-8 bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2">
+                            <div class="mb-6 bg-yellow-50 w-16 h-16 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-arrows-alt text-yellow-600 text-3xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3 text-gray-900">تنسيق أثاث</h3>
+                            <p class="text-gray-600">خدمة استشارية لتنسيق الألوان وتوزيع الأثاث بشكل احترافي.</p>
+                        </div>
+
+                        <div class="p-8 bg-gray-900 rounded-2xl shadow-sm flex flex-col justify-center items-center text-center">
+                            <h3 class="text-2xl font-bold mb-4 text-white">هل لديك طلب خاص؟</h3>
+                            <p class="text-gray-400 mb-6">نحن مستعدون لتنفيذ تصاميم مخصصة بالكامل</p>
+                            <a href="#contact" class="gold-bg text-white px-6 py-2 rounded-full font-bold">تواصل معنا</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marabie Showcase Section -->
+            <section id="marabie" class="py-24 bg-[#050505] text-white overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                        <div class="order-2 lg:order-1">
+                            <h2 class="text-3xl md:text-5xl font-black mb-8 leading-tight">
+                                المرابيع العربية <br/>
+                                <span class="gold-text">أصالة الماضي بروح الحاضر</span>
+                            </h2>
+                            <p class="text-gray-400 text-lg leading-loose mb-10">
+                                نحن متخصصون في تصميم وتنفيذ المجالس العربية الفاخرة "المرابيع" بلمسات مطروحية أصيلة. نجمع بين الخشب الزان القوي، الإسفنج عالي الكثافة، وأرقى الأقمشة الدمشقية والتركية.
+                            </p>
+                            <ul class="space-y-4 mb-10">
+                                <li class="flex items-center gap-3">
+                                    <div class="bg-yellow-600/20 p-1 rounded-full text-yellow-500">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span class="text-gray-300 font-medium">تفصيل حسب المقاس والمساحة</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <div class="bg-yellow-600/20 p-1 rounded-full text-yellow-500">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span class="text-gray-300 font-medium">تنسيق ألوان الجلسات مع الستائر والسجاد</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <div class="bg-yellow-600/20 p-1 rounded-full text-yellow-500">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span class="text-gray-300 font-medium">استخدام أخشاب طبيعية معالجة</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <div class="bg-yellow-600/20 p-1 rounded-full text-yellow-500">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span class="text-gray-300 font-medium">ضمان لمدة 5 سنوات على جودة التنفيذ</span>
+                                </li>
+                            </ul>
+                            <button class="gold-bg text-white px-8 py-4 rounded-xl font-bold hover:bg-yellow-700 transition-all flex items-center gap-3">
+                                احصل على معاينة مجانية لمجلسك
+                            </button>
+                        </div>
+                        
+                        <div class="order-1 lg:order-2 relative group">
+                            <div class="absolute inset-0 bg-yellow-600/10 rounded-3xl -rotate-3 group-hover:rotate-0 transition-transform"></div>
+                            <img 
+                                src="https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                                alt="Luxury Arabic Majlis" 
+                                class="rounded-3xl shadow-2xl relative z-10 w-full h-[500px] object-cover"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="py-24 bg-white text-gray-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-4">مشاريعنا السابقة</h2>
+                        <div class="w-24 h-1 gold-bg mx-auto mb-8"></div>
+                        
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <button onclick="filterProjects('all')" class="filter-btn px-6 py-2 rounded-full font-bold transition-all gold-bg text-white">الكل</button>
+                            <button onclick="filterProjects('curtains')" class="filter-btn px-6 py-2 rounded-full font-bold transition-all bg-white text-gray-700 hover:bg-gray-100">ستائر</button>
+                            <button onclick="filterProjects('living')" class="filter-btn px-6 py-2 rounded-full font-bold transition-all bg-white text-gray-700 hover:bg-gray-100">ديكور داخلي</button>
+                            <button onclick="filterProjects('marabie')" class="filter-btn px-6 py-2 rounded-full font-bold transition-all bg-white text-gray-700 hover:bg-gray-100">مرابيع</button>
+                        </div>
+                    </div>
+
+                    <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Projects will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section id="faq" class="py-24 bg-gray-50 text-gray-900">
+                <div class="max-w-4xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-5xl font-black mb-4">الأسئلة الشائعة</h2>
+                        <div class="w-24 h-1 gold-bg mx-auto"></div>
+                    </div>
+                    
+                    <div id="faqContainer" class="space-y-4">
+                        <!-- FAQ items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-24 bg-white text-gray-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-5xl font-extrabold mb-4">تواصل معنا</h2>
+                        <div class="w-24 h-1 gold-bg mx-auto"></div>
+                        <p class="mt-4 text-gray-600">نحن هنا للإجابة على جميع استفساراتكم في مرسى مطروح</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                        <div class="lg:col-span-2 bg-gray-50 p-10 rounded-3xl shadow-inner border border-gray-100">
+                            <form class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="space-y-3">
+                                    <label class="text-sm font-bold text-gray-700 block mr-2">الاسم الكامل</label>
+                                    <input type="text" placeholder="مثال: أحمد محمد" class="w-full px-5 py-4 rounded-xl border-none shadow-sm focus:ring-2 focus:ring-yellow-500 outline-none transition-all" />
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="text-sm font-bold text-gray-700 block mr-2">رقم الهاتف</label>
+                                    <input type="tel" dir="rtl" placeholder="0000000000" class="w-full px-5 py-4 rounded-xl border-none shadow-sm focus:ring-2 focus:ring-yellow-500 outline-none transition-all text-right" />
+                                </div>
+                                <div class="md:col-span-2 space-y-3">
+                                    <label class="text-sm font-bold text-gray-700 block mr-2">الخدمة المطلوبة</label>
+                                    <select class="w-full px-5 py-4 rounded-xl border-none shadow-sm focus:ring-2 focus:ring-yellow-500 outline-none transition-all appearance-none bg-white">
+                                        <option>تصميم ستائر</option>
+                                        <option>سجاد فاخر</option>
+                                        <option>مرابيع وجلسات عربية</option>
+                                        <option>ديكور داخلي كامل</option>
+                                        <option>أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="md:col-span-2 space-y-3">
+                                    <label class="text-sm font-bold text-gray-700 block mr-2">رسالتك</label>
+                                    <textarea rows="5" placeholder="اكتب تفاصيل طلبك هنا..." class="w-full px-5 py-4 rounded-xl border-none shadow-sm focus:ring-2 focus:ring-yellow-500 outline-none transition-all"></textarea>
+                                </div>
+                                <button type="button" class="md:col-span-2 gold-bg text-white font-bold py-5 rounded-xl hover:bg-yellow-700 transition-all flex items-center justify-center gap-3 text-lg shadow-xl transform hover:-translate-y-1">
+                                    <i class="fas fa-comment-dots"></i>
+                                    إرسال الرسالة الآن
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="space-y-10">
+                            <div class="flex items-start gap-5 group">
+                                <div class="bg-yellow-100 p-4 rounded-2xl text-yellow-700 group-hover:bg-yellow-600 group-hover:text-white transition-colors shadow-sm">
+                                    <i class="fas fa-map-marker-alt text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-xl mb-1">موقعنا بمطروح</h4>
+                                    <p class="text-gray-600 leading-relaxed">مرسى مطروح، شارع الإسكندرية، بجوار كبري المؤسسات الكبرى، معرض أحمد شوال للديكور.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-5 group">
+                                <div class="bg-yellow-100 p-4 rounded-2xl text-yellow-700 group-hover:bg-yellow-600 group-hover:text-white transition-colors shadow-sm">
+                                    <i class="fas fa-phone text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-xl mb-1">اتصل بنا</h4>
+                                    <p class="text-gray-600 font-medium tracking-widest" dir="ltr">0000 000 000</p>
+                                    <p class="text-gray-600 font-medium tracking-widest" dir="ltr">0000 000 000</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-5 group">
+                                <div class="bg-yellow-100 p-4 rounded-2xl text-yellow-700 group-hover:bg-yellow-600 group-hover:text-white transition-colors shadow-sm">
+                                    <i class="fas fa-envelope text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-900 text-xl mb-1">البريد الإلكتروني</h4>
+                                    <p class="text-gray-600">info@ahmedshawwal.com</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-10 border-t border-gray-200">
+                                <h4 class="font-bold text-gray-900 mb-6 text-xl">ساعات العمل في المعرض</h4>
+                                <div class="space-y-4 text-gray-700">
+                                    <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                                        <span class="font-medium">السبت - الخميس</span>
+                                        <span class="gold-text font-bold">10:00 ص - 11:00 م</span>
+                                    </div>
+                                    <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                                        <span class="font-medium">الجمعة</span>
+                                        <span class="gold-text font-bold">4:00 م - 12:00 ص</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-950 text-white pt-24 pb-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+                    <div class="space-y-8">
+                        <div class="flex items-center">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6EFlCUh0uveA_b7VpMfa3RVzQP5QmNW1iIMsiiefG0g&s" alt="أحمد شوال" class="h-12 w-auto rounded-lg mr-3 shadow-lg" />
+                            <span class="font-black text-2xl tracking-tighter">أحمد شوال</span>
+                        </div>
+                        <p class="text-gray-400 leading-loose text-sm">
+                            الوجهة الأولى والاسم الأكبر في عالم الديكور والمفروشات بمدينة مرسى مطروح. فخامة التصميم ودقة التنفيذ في كل زاوية.
+                        </p>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-12 h-12 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-yellow-600 hover:border-yellow-600 transition-all transform hover:-translate-y-1">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-yellow-600 hover:border-yellow-600 transition-all transform hover:-translate-y-1">
+                                <i class="fab fa-facebook text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-yellow-600 hover:border-yellow-600 transition-all transform hover:-translate-y-1">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-yellow-600 hover:border-yellow-600 transition-all transform hover:-translate-y-1">
+                                <i class="fab fa-youtube text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xl font-bold mb-8 border-r-4 border-yellow-600 pr-4">أقسامنا الرئيسية</h4>
+                        <ul class="space-y-4 text-gray-400">
+                            <li><a href="#hero" class="hover:text-yellow-500 transition-colors flex items-center gap-2"><span>•</span> الرئيسية</a></li>
+                            <li><a href="#services" class="hover:text-yellow-500 transition-colors flex items-center gap-2"><span>•</span> خدماتنا</a></li>
+                            <li><a href="#projects" class="hover:text-yellow-500 transition-colors flex items-center gap-2"><span>•</span> معرض الأعمال</a></li>
+                            <li><a href="#about" class="hover:text-yellow-500 transition-colors flex items-center gap-2"><span>•</span> من نحن</a></li>
+                            <li><a href="#contact" class="hover:text-yellow-500 transition-colors flex items-center gap-2"><span>•</span> تواصل معنا</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xl font-bold mb-8 border-r-4 border-yellow-600 pr-4">بيانات التواصل</h4>
+                        <ul class="space-y-6 text-gray-400">
+                            <li class="flex gap-3">
+                                <i class="fas fa-map-marker-alt text-yellow-600 flex-shrink-0 mt-1"></i>
+                                <span class="text-sm">مرسى مطروح، شارع الإسكندرية الرئيسي</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <i class="fas fa-phone text-yellow-600 flex-shrink-0 mt-1"></i>
+                                <span class="text-sm tracking-widest" dir="ltr">0000 000 000</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <i class="fas fa-phone text-yellow-600 flex-shrink-0 mt-1"></i>
+                                <span class="text-sm tracking-widest" dir="ltr">0000 000 000</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xl font-bold mb-8 border-r-4 border-yellow-600 pr-4">نحن نهتم</h4>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">كن أول من يعرف بأحدث موديلات الستائر والسجاد والخصومات الموسمية في مطروح.</p>
+                        <div class="flex flex-col gap-3">
+                            <input type="email" placeholder="بريدك الإلكتروني" class="bg-gray-900 border border-gray-800 rounded-xl px-5 py-3 w-full focus:ring-1 focus:ring-yellow-600 outline-none transition-all" />
+                            <button class="gold-bg text-white px-5 py-3 rounded-xl font-bold hover:bg-yellow-700 transition-all shadow-lg">اشتراك الآن</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-10 border-t border-gray-900 text-center flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
+                    <p>© 2024 جميع الحقوق محفوظة لمؤسسة أحمد شوال للديكور - مرسى مطروح</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="hover:text-white transition-colors">سياسة الخصوصية</a>
+                        <a href="#" class="hover:text-white transition-colors">شروط الاستخدام</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Chat Assistant -->
+        <div id="chatAssistant" class="fixed bottom-6 right-6 z-[60] flex flex-col items-end">
+            <!-- Chat Window -->
+            <div id="chatWindow" class="hidden bg-white rounded-3xl shadow-2xl w-[350px] sm:w-[420px] h-[550px] flex flex-col mb-4 overflow-hidden border border-gray-100 animate-slideUp">
+                <div class="gold-bg p-5 flex justify-between items-center text-white">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white/20 p-2 rounded-xl">
+                            <i class="fas fa-robot text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">مستشار مطروح للديكور</p>
+                            <p class="text-[10px] opacity-80 italic">مدعوم بالذكاء الاصطناعي</p>
+                        </div>
+                    </div>
+                    <button id="closeChatWindow" class="hover:bg-black/10 p-1 rounded-full"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div id="chatMessages" class="flex-grow overflow-y-auto p-5 space-y-4 bg-gray-50/50">
+                    <div class="flex justify-end">
+                        <div class="max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed bg-white text-gray-800 shadow-sm rounded-tl-none border border-gray-100">
+                            مرحباً بك في مرسى مطروح! أنا المستشار الذكي لأحمد شوال. هل تريد نصيحة حول ألوان الستائر المناسبة للبحر، أم تبحث عن تصميم لمجلسك الجديد؟
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white border-t border-gray-100 flex gap-2">
+                    <input 
+                        id="chatInput"
+                        type="text" 
+                        placeholder="اكتب استفسارك هنا..."
+                        class="flex-grow bg-gray-50 rounded-2xl px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-yellow-500 transition-all border border-gray-100"
+                    />
+                    <button 
+                        id="sendChatMessage"
+                        class="gold-bg text-white p-3 rounded-2xl hover:scale-105 active:scale-95 transition-all"
+                    >
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Toggle Button -->
+            <button 
+                id="chatToggle"
+                class="gold-bg text-white w-16 h-16 rounded-3xl shadow-2xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all relative group"
+            >
+                <i class="fas fa-sparkles absolute -top-2 -left-2 text-yellow-300 animate-pulse"></i>
+                <i id="chatToggleIcon" class="fas fa-comment text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Quick View Modal -->
+        <div id="quickViewModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+            <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeQuickView()"></div>
+            
+            <div class="relative bg-white w-full max-w-4xl rounded-[3rem] overflow-hidden flex flex-col md:flex-row animate-zoomIn shadow-2xl">
+                <button onclick="closeQuickView()" class="absolute top-6 right-6 z-10 bg-black/10 p-2 rounded-full hover:bg-black/20 transition-all">
+                    <i class="fas fa-times text-xl text-gray-900"></i>
+                </button>
+
+                <div class="w-full md:w-1/2 h-80 md:h-auto overflow-hidden">
+                    <img id="modalProductImage" src="" class="w-full h-full object-cover" alt="" />
+                </div>
+
+                <div class="w-full md:w-1/2 p-10 md:p-16 flex flex-col justify-center text-right">
+                    <span id="modalProductCategory" class="gold-text font-black text-sm uppercase tracking-widest mb-4"></span>
+                    <h2 id="modalProductName" class="text-3xl md:text-5xl font-black text-gray-900 mb-4"></h2>
+                    <p class="text-gray-500 mb-8 leading-loose">هذا المنتج صمم خصيصاً لمؤسسة أحمد شوال للديكور، يجمع بين الخامات الفاخرة والجمال البصري ليضيف لمسة سحرية على منزلك في مرسى مطروح.</p>
+                    
+                    <div id="modalProductPrice" class="text-4xl font-black text-gray-900 mb-10"></div>
+                    
+                    <div class="flex flex-col gap-4">
+                        <button class="w-full gold-bg text-black py-5 rounded-2xl font-bold text-xl flex items-center justify-center gap-4 hover:scale-105 transition-all shadow-xl">
+                            <i class="fas fa-shopping-cart"></i>
+                            إضافة للسلة
+                        </button>
+                        <div class="flex gap-4">
+                            <button class="flex-grow bg-gray-100 py-4 rounded-2xl flex items-center justify-center gap-2 hover:bg-gray-200 transition-all font-bold">
+                                <i class="fas fa-heart"></i>
+                                المفضلة
+                            </button>
+                            <button class="flex-grow bg-gray-100 py-4 rounded-2xl flex items-center justify-center gap-2 hover:bg-gray-200 transition-all font-bold">
+                                <i class="fas fa-share"></i>
+                                مشاركة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentActiveProject = 0;
+        let currentProductFilter = 'الكل';
+        let currentProjectFilter = 'all';
+        
+        const projects = [
+            {
+                id: 0,
+                title: "مجلس مطروح الملكي",
+                description: "تصميم كلاسيكي يجمع بين الفخامة والراحة القصوى.",
+                image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+            },
+            {
+                id: 1,
+                title: "صالون مودرن الساحل",
+                description: "إطلالة عصرية تناسب أجواء المصيف بشياكة لا توصف.",
+                image: "https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+            },
+            {
+                id: 2,
+                title: "جناح نوم فيلا خاصة",
+                description: "هدوء وجمال في كل زاوية من غرف النوم الفاخرة.",
+                image: "https://images.unsplash.com/photo-1616594831291-1e7393bd4671?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+            }
+        ];
+
+        const products = [
+            { id: 1, name: "فازة سيراميك ذهبية", price: "450 EGP", category: "تحف", image: "https://images.unsplash.com/photo-1581783898377-1c85bf937427?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 2, name: "مصباح جانبي مودرن", price: "890 EGP", category: "إضاءة", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 3, name: "وسادة ريش فاخرة", price: "220 EGP", category: "وسائد", image: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 4, name: "مرآة حائط كلاسيك", price: "1500 EGP", category: "مرايا", image: "https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 5, name: "شمعدان كريستال", price: "600 EGP", category: "تحف", image: "https://images.unsplash.com/photo-1544413345-42023594896e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+            { id: 6, name: "أباجورة مكتب نحاس", price: "750 EGP", category: "إضاءة", image: "https://images.unsplash.com/photo-1534073828943-f801091bb18c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+        ];
+
+        const portfolioProjects = [
+            { id: 1, category: 'curtains', image: 'https://images.unsplash.com/photo-1513519245088-0e12902e35a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', title: 'ستائر صالون كلاسيكية' },
+            { id: 2, category: 'living', image: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', title: 'تصميم غرفة معيشة مودرن' },
+            { id: 3, category: 'marabie', image: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', title: 'مجلس عربي متكامل' },
+            { id: 4, category: 'curtains', image: 'https://images.unsplash.com/photo-1575414003591-ece8d0416c7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', title: 'سجاد تركي فاخر' },
+            { id: 5, category: 'curtains', image: 'https://images.unsplash.com/photo-1627389955611-70c92a5d2e2f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', title: 'ستائر غرف نوم' },
+            { id: 6, category: 'living', image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80', title: 'ديكور مدخل فيلا' },
+        ];
+
+        const faqs = [
+            {
+                q: "هل توجد خدمة رفع المقاسات في المنزل؟",
+                a: "نعم، نقدم خدمة رفع المقاسات مجاناً في أي مكان داخل مدينة مرسى مطروح وضواحيها، مع تقديم عينات من الأقمشة للمعاينة في منزلك."
+            },
+            {
+                q: "كم تستغرق مدة تفصيل الستائر والمجالس؟",
+                a: "تتراوح المدة عادة بين 7 إلى 14 يوم عمل حسب حجم المشروع ونوع التصميم المطلوب، مع الالتزام التام بالموعد المحدد."
+            },
+            {
+                q: "هل يتوفر لديكم سجاد مقاوم للرطوبة (خاص بالشاليهات)؟",
+                a: "بكل تأكيد، لدينا تشكيلة واسعة من السجاد والموكيت المصمم خصيصاً للمناطق الساحلية والذي يتميز بمقاومته للرطوبة وسهولة تنظيفه."
+            },
+            {
+                q: "هل توفرون خدمة شحن المحافظات الأخرى؟",
+                a: "نحن نركز بشكل أساسي على خدمة أهلنا في مطروح والساحل الشمالي، ولكن يمكننا ترتيب الشحن للمحافظات المجاورة بناءً على حجم الطلب."
+            }
+        ];
+
+        // Initialize the website
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show splash screen, then hide it and show main content
+            setTimeout(function() {
+                document.getElementById('splash').style.display = 'none';
+                document.getElementById('mainContent').classList.remove('hidden');
+                document.getElementById('mainContent').classList.add('block');
+            }, 3000);
+
+            // Initialize all sections
+            initializeNavbar();
+            initializeTour();
+            initializeStore();
+            initializeProjects();
+            initializeFAQ();
+            initializeChatAssistant();
+            initializeMobileMenu();
+        });
+
+        // Navbar scroll effect
+        function initializeNavbar() {
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.remove('bg-transparent', 'py-6');
+                    navbar.classList.add('bg-black/90', 'backdrop-blur-md', 'py-2', 'border-b', 'border-white/10');
+                } else {
+                    navbar.classList.add('bg-transparent', 'py-6');
+                    navbar.classList.remove('bg-black/90', 'backdrop-blur-md', 'py-2', 'border-b', 'border-white/10');
+                }
+            });
+        }
+
+        // Mobile menu functionality
+        function initializeMobileMenu() {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuToggle.addEventListener('click', function() {
+                mobileMenu.classList.remove('hidden');
+            });
+
+            closeMobileMenu.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Virtual Tour 360 functionality
+        function initializeTour() {
+            setActiveProject(0);
+        }
+
+        function setActiveProject(index) {
+            currentActiveProject = index;
+            const project = projects[index];
+            
+            // Update image
+            document.getElementById('panoramaImage').style.backgroundImage = `url('${project.image}')`;
+            
+            // Update project info
+            const projectInfo = document.getElementById('projectInfo');
+            projectInfo.querySelector('h3').textContent = project.title;
+            projectInfo.querySelector('p').textContent = project.description;
+            
+            // Update buttons
+            document.querySelectorAll('.project-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = 'project-btn px-6 py-3 rounded-2xl font-bold transition-all border gold-bg border-transparent text-black scale-105 shadow-lg';
+                } else {
+                    btn.className = 'project-btn px-6 py-3 rounded-2xl font-bold transition-all border bg-transparent border-white/10 text-gray-400 hover:border-yellow-600';
+                }
+            });
+        }
+
+        function nextProject() {
+            setActiveProject((currentActiveProject + 1) % projects.length);
+        }
+
+        function prevProject() {
+            setActiveProject((currentActiveProject - 1 + projects.length) % projects.length);
+        }
+
+        // Store functionality
+        function initializeStore() {
+            renderProducts();
+        }
+
+        function filterProducts(category) {
+            currentProductFilter = category;
+            renderProducts();
+            
+            // Update category buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.textContent === category) {
+                    btn.className = 'category-btn px-6 py-2 rounded-full font-bold text-sm transition-all whitespace-nowrap gold-bg text-black';
+                } else {
+                    btn.className = 'category-btn px-6 py-2 rounded-full font-bold text-sm transition-all whitespace-nowrap bg-gray-100 text-gray-500 hover:bg-gray-200';
+                }
+            });
+        }
+
+        function renderProducts() {
+            const filtered = currentProductFilter === 'الكل' 
+                ? products 
+                : products.filter(p => p.category === currentProductFilter);
+            
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = filtered.map(product => `
+                <div class="group flex flex-col">
+                    <div class="relative aspect-[4/5] bg-gray-100 rounded-3xl overflow-hidden mb-6">
+                        <img src="${product.image}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <button 
+                                onclick="openQuickView(${product.id})"
+                                class="bg-white p-4 rounded-2xl hover:bg-yellow-600 hover:text-white transition-all transform hover:-translate-y-1 shadow-xl"
+                            >
+                                <i class="fas fa-eye text-xl"></i>
+                            </button>
+                            <button class="bg-white p-4 rounded-2xl hover:bg-yellow-600 hover:text-white transition-all transform hover:-translate-y-1 shadow-xl">
+                                <i class="fas fa-shopping-cart text-xl"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter">
+                            ${product.category}
+                        </div>
+                    </div>
+                    
+                    <div class="text-center md:text-right px-2">
+                        <h3 class="text-lg md:text-xl font-black text-gray-900 mb-1">${product.name}</h3>
+                        <p class="gold-text font-bold text-lg">${product.price}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Quick View Modal
+        function openQuickView(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modalProductImage').src = product.image;
+            document.getElementById('modalProductCategory').textContent = product.category;
+            document.getElementById('modalProductName').textContent = product.name;
+            document.getElementById('modalProductPrice').textContent = product.price;
+            document.getElementById('quickViewModal').classList.remove('hidden');
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickViewModal').classList.add('hidden');
+        }
+
+        // Projects functionality
+        function initializeProjects() {
+            renderProjects();
+        }
+
+        function filterProjects(category) {
+            currentProjectFilter = category;
+            renderProjects();
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const btnCategory = btn.textContent === 'الكل' ? 'all' : 
+                                  btn.textContent === 'ستائر' ? 'curtains' :
+                                  btn.textContent === 'ديكور داخلي' ? 'living' : 'marabie';
+                if (btnCategory === category) {
+                    btn.className = 'filter-btn px-6 py-2 rounded-full font-bold transition-all gold-bg text-white';
+                } else {
+                    btn.className = 'filter-btn px-6 py-2 rounded-full font-bold transition-all bg-white text-gray-700 hover:bg-gray-100';
+                }
+            });
+        }
+
+        function renderProjects() {
+            const filtered = currentProjectFilter === 'all' 
+                ? portfolioProjects 
+                : portfolioProjects.filter(p => p.category === currentProjectFilter);
+            
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = filtered.map(project => `
+                <div class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer h-80">
+                    <img 
+                        src="${project.image}" 
+                        alt="${project.title}" 
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div>
+                            <span class="text-yellow-400 font-medium text-sm block mb-1">
+                                ${project.category.toUpperCase()}
+                            </span>
+                            <h3 class="text-white text-xl font-bold">${project.title}</h3>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // FAQ functionality
+        function initializeFAQ() {
+            const container = document.getElementById('faqContainer');
+            container.innerHTML = faqs.map((faq, index) => `
+                <div class="border border-gray-100 rounded-2xl overflow-hidden shadow-sm">
+                    <button 
+                        onclick="toggleFAQ(${index})"
+                        class="w-full flex justify-between items-center p-6 bg-white hover:bg-gray-50 transition-colors text-right"
+                    >
+                        <span class="text-lg font-bold text-gray-900">${faq.q}</span>
+                        <i id="faqIcon${index}" class="fas fa-chevron-down text-gray-400"></i>
+                    </button>
+                    <div id="faqAnswer${index}" class="hidden p-6 bg-gray-50 border-t border-gray-100 text-gray-600 leading-loose animate-fadeIn">
+                        ${faq.a}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFAQ(index) {
+            const answer = document.getElementById(`faqAnswer${index}`);
+            const icon = document.getElementById(`faqIcon${index}`);
+            
+            if (answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up', 'text-yellow-600');
+            } else {
+                answer.classList.add('hidden');
+                icon.classList.add('fa-chevron-down');
+                icon.classList.remove('fa-chevron-up', 'text-yellow-600');
+            }
+        }
+
+        // Chat Assistant functionality
+        function initializeChatAssistant() {
+            const chatToggle = document.getElementById('chatToggle');
+            const chatWindow = document.getElementById('chatWindow');
+            const closeChatWindow = document.getElementById('closeChatWindow');
+            const chatInput = document.getElementById('chatInput');
+            const sendChatMessage = document.getElementById('sendChatMessage');
+            const chatToggleIcon = document.getElementById('chatToggleIcon');
+
+            chatToggle.addEventListener('click', function() {
+                if (chatWindow.classList.contains('hidden')) {
+                    chatWindow.classList.remove('hidden');
+                    chatToggleIcon.classList.remove('fa-comment');
+                    chatToggleIcon.classList.add('fa-times');
+                } else {
+                    chatWindow.classList.add('hidden');
+                    chatToggleIcon.classList.add('fa-comment');
+                    chatToggleIcon.classList.remove('fa-times');
+                }
+            });
+
+            closeChatWindow.addEventListener('click', function() {
+                chatWindow.classList.add('hidden');
+                chatToggleIcon.classList.add('fa-comment');
+                chatToggleIcon.classList.remove('fa-times');
+            });
+
+            sendChatMessage.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            if (!input.value.trim()) return;
+
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'flex justify-start';
+            userMessage.innerHTML = `
+                <div class="max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed bg-yellow-600 text-white rounded-tr-none shadow-md shadow-yellow-600/20">
+                    ${input.value}
+                </div>
+            `;
+            messagesContainer.appendChild(userMessage);
+
+            const userText = input.value;
+            input.value = '';
+
+            // Simulate bot response
+            setTimeout(() => {
+                const botMessage = document.createElement('div');
+                botMessage.className = 'flex justify-end';
+                botMessage.innerHTML = `
+                    <div class="max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed bg-white text-gray-800 shadow-sm rounded-tl-none border border-gray-100">
+                        شكراً لتواصلك معنا! ${getBotResponse(userText)}
+                    </div>
+                `;
+                messagesContainer.appendChild(botMessage);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function getBotResponse(userText) {
+            const responses = [
+                "فريقنا سيتواصل معك قريباً للمساعدة في اختيار الأنسب لمنزلك.",
+                "يمكنك زيارة معرضنا في شارع الإسكندرية بمرسى مطروح لمعاينة المنتجات.",
+                "نحن متخصصون في تقديم أفضل الحلول للديكور الداخلي.",
+                "لا تتردد في الاتصال بنا لحجز استشارة مجانية."
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
